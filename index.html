@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0a09">
+  <meta name="description" content="Discover MA Cosmetics: couture color, skin-first elixirs, and timeless luxury beauty.">
+  <title>MA Cosmetics | Haute Beauty &amp; Luxury Skincare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0a09;
+      --panel: #141210;
+      --card: #1a1715;
+      --ivory: #f6f1eb;
+      --gold: #d4af37;
+      --gold-light: #f0d78c;
+      --muted: #a89f94;
+      --light: #f8f5f0;
+      --line: rgba(212, 175, 55, .25);
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Montserrat", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--light);
+      font: 300 15px/1.7 var(--sans);
+    }
+    a { color: inherit; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .announcement {
+      padding: 9px 16px;
+      background: linear-gradient(90deg, #1b1711, #2a2216, #1b1711);
+      border-bottom: 1px solid var(--line);
+      color: var(--gold-light);
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 10px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(11, 10, 9, .92);
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      max-width: 1320px;
+      margin: auto;
+      padding: 15px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav-links { display: flex; gap: 26px; list-style: none; padding: 0; margin: 0; }
+    .nav-links a, .nav-action {
+      color: var(--light);
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 1.6px;
+      font-size: 10px;
+    }
+    .nav-links a:hover, .nav-action:hover { color: var(--gold-light); }
+    .brand { display: flex; flex-direction: column; align-items: center; text-decoration: none; line-height: 1; }
+    .brand strong {
+      font: 600 32px var(--serif);
+      letter-spacing: 6px;
+      color: var(--gold-light);
+    }
+    .brand span { margin-top: 5px; color: var(--muted); font-size: 8px; letter-spacing: 4px; text-transform: uppercase; }
+    .nav-right { display: flex; align-items: center; gap: 20px; }
+    .nav-action { border: 0; background: none; }
+    .menu-button { display: none; border: 0; background: none; color: var(--light); font-size: 22px; }
+    .hero {
+      min-height: 680px;
+      padding: 72px 32px;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 75% 45%, rgba(212,175,55,.14), transparent 43%);
+    }
+    .hero-inner {
+      width: min(1240px, 100%);
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 50px;
+    }
+    .eyebrow, .section-kicker {
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 10px;
+    }
+    .eyebrow { border-left: 2px solid var(--gold); padding-left: 13px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 720px;
+      margin: 20px 0;
+      font: 400 clamp(50px, 6.5vw, 86px)/.98 var(--serif);
+    }
+    h1 em { color: var(--gold-light); }
+    .hero-copy { max-width: 500px; color: var(--muted); line-height: 1.9; margin-bottom: 30px; }
+    .button {
+      display: inline-block;
+      padding: 14px 26px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #e7c86e, #c69a2c);
+      color: var(--bg);
+      text-decoration: none;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-weight: 600;
+      font-size: 10px;
+    }
+    .button.secondary { background: transparent; color: var(--light); margin-left: 10px; }
+    .button:hover { filter: brightness(1.12); }
+    .pedestal {
+      width: min(390px, 100%);
+      min-height: 475px;
+      margin: auto;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 220px 220px 0 0;
+      background: linear-gradient(180deg, rgba(212,175,55,.1), rgba(20,18,16,.8));
+      box-shadow: 0 30px 80px #000b;
+    }
+    .pedestal svg { width: min(290px, 90%); height: auto; }
+    .marquee {
+      overflow: hidden;
+      padding: 15px;
+      border-block: 1px solid rgba(255,255,255,.08);
+      background: var(--panel);
+      color: #b29a60;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font: 18px var(--serif);
+      word-spacing: 22px;
+    }
+    section { padding: 88px 32px; }
+    .container { max-width: 1240px; margin: auto; }
+    .section-heading { text-align: center; margin-bottom: 42px; }
+    .section-heading h2 { margin: 8px 0 0; font: 400 clamp(36px, 4vw, 52px)/1.1 var(--serif); }
+    .collections, .products, .reviews { display: grid; gap: 22px; }
+    .collections { grid-template-columns: repeat(4, 1fr); }
+    .collection {
+      min-height: 290px;
+      position: relative;
+      display: flex;
+      align-items: end;
+      padding: 24px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.08);
+      background: radial-gradient(ellipse at 50% 34%, rgba(212,175,55,.25), transparent 45%), var(--card);
+      text-decoration: none;
+      transition: transform .25s, border-color .25s;
+    }
+    .collection:hover { transform: translateY(-4px); border-color: var(--gold); }
+    .collection-art { position: absolute; inset: 20px 0 55px; display: grid; place-items: center; color: var(--gold); }
+    .collection-art svg { width: 130px; height: 150px; }
+    .collection h3 { position: relative; z-index: 1; margin: 0; font: 500 26px var(--serif); }
+    .shop { background: var(--panel); }
+    .filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 0 34px; }
+    .filter {
+      padding: 9px 17px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,.1);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 10px;
+    }
+    .filter.active, .filter:hover { color: var(--gold-light); border-color: var(--gold); }
+    .products { grid-template-columns: repeat(3, 1fr); }
+    .product { padding: 20px; background: var(--card); border: 1px solid rgba(255,255,255,.08); }
+    .product-art {
+      min-height: 210px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      background: radial-gradient(circle, rgba(212,175,55,.12), rgba(15,13,12,.5) 70%);
+    }
+    .product-art svg { width: 150px; height: 160px; }
+    .product-type { color: #b29a60; text-transform: uppercase; letter-spacing: 2px; font-size: 9px; }
+    .product h3 { margin: 5px 0; font: 500 24px var(--serif); }
+    .product p { min-height: 44px; margin-bottom: 14px; color: var(--muted); font-size: 12px; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid rgba(255,255,255,.08); padding-top: 14px; }
+    .price { color: var(--gold-light); font: 600 22px var(--serif); }
+    .add {
+      padding: 9px 12px;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 9px;
+    }
+    .add:hover { background: var(--gold); color: var(--bg); }
+    .story { background: var(--ivory); color: #141210; }
+    .story-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .quote-box { padding: 45px; background: #141210; color: var(--light); text-align: center; border: 12px solid #fffdf9; outline: 1px solid #9e824c; }
+    .quote-box p { color: var(--gold-light); font: italic 32px/1.25 var(--serif); }
+    .story h2 { margin: 10px 0 20px; font: 400 48px/1 var(--serif); }
+    .story-copy { color: #514a43; line-height: 1.9; }
+    .values { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 26px 0; }
+    .value { padding-left: 12px; border-left: 2px solid #9e824c; }
+    .value h3 { margin: 0; font: 500 20px var(--serif); }
+    .value p { margin: 0; color: #6b6359; font-size: 11px; }
+    .reviews { grid-template-columns: repeat(3, 1fr); }
+    .review { padding: 28px; background: var(--card); border: 1px solid rgba(255,255,255,.08); text-align: center; }
+    .stars { color: var(--gold); letter-spacing: 4px; }
+    .review blockquote { margin: 12px 0 18px; font: italic 20px/1.45 var(--serif); }
+    .review cite { color: #b29a60; font: normal 9px var(--sans); letter-spacing: 2px; text-transform: uppercase; }
+    .newsletter { max-width: 700px; margin: auto; padding: 48px 30px; border: 1px solid var(--line); text-align: center; }
+    .newsletter h2 { margin: 7px 0; font: 400 40px var(--serif); }
+    .newsletter p { color: var(--muted); font-size: 13px; }
+    .newsletter form { display: flex; gap: 10px; margin-top: 22px; }
+    .newsletter input { flex: 1; min-width: 0; padding: 13px 15px; border: 1px solid rgba(255,255,255,.12); background: #ffffff08; color: var(--light); }
+    footer { padding: 48px 32px 24px; background: #070605; border-top: 1px solid rgba(255,255,255,.08); }
+    .footer-inner { max-width: 1240px; margin: auto; display: flex; justify-content: space-between; gap: 24px; color: var(--muted); font-size: 12px; }
+    .footer-inner .brand { align-items: flex-start; }
+    .footer-inner p { max-width: 320px; }
+    .cart-count { display: inline-grid; place-items: center; width: 19px; height: 19px; margin-left: 4px; border-radius: 50%; background: var(--gold); color: var(--bg); font-size: 10px; font-weight: 600; }
+    .toast { position: fixed; z-index: 10; bottom: 20px; left: 50%; transform: translate(-50%, 100px); padding: 12px 20px; background: #191613; border: 1px solid var(--gold); color: var(--gold-light); font-size: 12px; transition: transform .3s; }
+    .toast.show { transform: translate(-50%, 0); }
+    @media (max-width: 900px) {
+      .hero-inner, .story-inner { grid-template-columns: 1fr; }
+      .hero { min-height: auto; }
+      .hero-visual { grid-row: 1; }
+      .pedestal { min-height: 370px; width: 320px; }
+      .collections { grid-template-columns: repeat(2, 1fr); }
+      .products { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .nav { padding: 12px 18px; }
+      .menu-button { display: block; }
+      .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 20px; background: var(--bg); flex-direction: column; }
+      .nav-links.open { display: flex; }
+      .nav-right { gap: 10px; }
+      .nav-action { font-size: 9px; }
+      .brand strong { font-size: 27px; }
+      .hero, section { padding: 60px 20px; }
+      .hero { padding-top: 35px; }
+      .hero-inner { gap: 28px; }
+      .pedestal { min-height: 320px; width: 270px; }
+      .collections, .products, .reviews, .values { grid-template-columns: 1fr; }
+      .collection { min-height: 250px; }
+      .newsletter form { flex-direction: column; }
+      .footer-inner { flex-direction: column; }
+      .button.secondary { margin: 10px 0 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Complimentary gold gift wrapping &amp; express shipping on orders above Rs. 10,000</div>
+  <header>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="menu-button" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleMenu()">☰</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#collections" onclick="closeMenu()">Collections</a></li>
+        <li><a href="#boutique" onclick="closeMenu()">Boutique</a></li>
+        <li><a href="#maison" onclick="closeMenu()">The Maison</a></li>
+        <li><a href="#press" onclick="closeMenu()">Press</a></li>
+      </ul>
+      <a class="brand" href="#" aria-label="MA Cosmetics home"><strong>MA</strong><span>Cosmetics</span></a>
+      <div class="nav-right">
+        <button class="nav-action" id="currency" onclick="toggleCurrency()">PKR</button>
+        <button class="nav-action" onclick="showToast('Your beauty bag is ready for your next MA icon.')">Bag <span class="cart-count" id="cartCount">0</span></button>
+      </div>
+    </nav>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">L'Édition Royale — 2026 Collection</span>
+          <h1>Unveil Your <em>Luminous</em> Signature</h1>
+          <p class="hero-copy">Crafted with 24K bio-gold peptides, silk botanicals, and couture pigments. MA Cosmetics redefines modern luxury beauty for timeless radiance.</p>
+          <a class="button" href="#boutique">Explore Collection</a>
+          <a class="button secondary" href="#maison">Our Craft</a>
+        </div>
+        <div class="hero-visual">
+          <div class="pedestal" aria-label="Illustration of MA elixir and lipstick">
+            <svg viewBox="0 0 290 360" role="img" aria-hidden="true">
+              <defs>
+                <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b8"/><stop offset=".5" stop-color="#d4af37"/><stop offset="1" stop-color="#7d5d14"/></linearGradient>
+                <linearGradient id="glass"><stop stop-color="#2a241b"/><stop offset=".5" stop-color="#4a3c22"/><stop offset="1" stop-color="#14110d"/></linearGradient>
+              </defs>
+              <ellipse cx="145" cy="332" rx="95" ry="12" fill="#000" opacity=".6"/>
+              <rect x="65" y="135" width="110" height="185" rx="14" fill="url(#glass)" stroke="url(#gold)" stroke-width="2"/>
+              <rect x="82" y="185" width="76" height="82" fill="#0f0d0b" stroke="url(#gold)"/>
+              <text x="120" y="220" text-anchor="middle" fill="#f0d78c" font-family="Georgia" font-size="24">MA</text>
+              <text x="120" y="240" text-anchor="middle" fill="#a89f94" font-family="Arial" font-size="8" letter-spacing="2">24K ELIXIR</text>
+              <rect x="98" y="114" width="44" height="22" rx="3" fill="url(#gold)"/>
+              <rect x="103" y="88" width="34" height="26" rx="4" fill="#181512" stroke="url(#gold)"/>
+              <path d="M107 88C107 52 133 52 133 88Z" fill="#1c1917" stroke="url(#gold)"/>
+              <rect x="190" y="215" width="46" height="110" rx="4" fill="#141210" stroke="url(#gold)" stroke-width="2"/>
+              <rect x="194" y="185" width="38" height="32" fill="url(#gold)"/>
+              <path d="M199 185V144c0-12 28-24 28 4v37Z" fill="#9e1b32"/>
+              <text x="213" y="275" text-anchor="middle" fill="#d4af37" font-family="Georgia" font-size="15">MA</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+    <div class="marquee">24K Gold Infused ✦ Cruelty Free Couture ✦ Dermatologist Tested ✦ Velvet Micro-Pigments ✦ Parisian Formulation</div>
+    <section id="collections">
+      <div class="container">
+        <div class="section-heading"><span class="section-kicker">Curated Categories</span><h2>The Signature Wardrobe</h2></div>
+        <div class="collections">
+          <a class="collection" href="#boutique" data-filter="Lips"><div class="collection-art"><svg viewBox="0 0 100 140" aria-hidden="true"><rect x="28" y="58" width="44" height="70" fill="#181512" stroke="#d4af37"/><rect x="33" y="42" width="34" height="16" fill="#d4af37"/><path d="M35 42V20c0-12 30-16 30 2v20Z" fill="#9e1b32"/></svg></div><h3>Velvet Lips</h3></a>
+          <a class="collection" href="#boutique" data-filter="Face"><div class="collection-art"><svg viewBox="0 0 150 140" aria-hidden="true"><circle cx="75" cy="70" r="52" fill="#181512" stroke="#d4af37" stroke-width="2"/><circle cx="75" cy="70" r="38" fill="#c99c78"/><text x="75" y="77" text-anchor="middle" fill="#181512" font-family="Georgia" font-size="20">MA</text></svg></div><h3>Silk Complexion</h3></a>
+          <a class="collection" href="#boutique" data-filter="Skincare"><div class="collection-art"><svg viewBox="0 0 100 140" aria-hidden="true"><rect x="22" y="46" width="56" height="80" rx="8" fill="#2a2218" stroke="#d4af37"/><rect x="38" y="30" width="24" height="16" fill="#d4af37"/><path d="M40 30c0-18 20-18 20 0Z" fill="#1a1715" stroke="#d4af37"/></svg></div><h3>Gold Skincare</h3></a>
+          <a class="collection" href="#boutique" data-filter="Eyes"><div class="collection-art"><svg viewBox="0 0 160 110" aria-hidden="true"><rect x="10" y="15" width="140" height="80" rx="5" fill="#181512" stroke="#d4af37" stroke-width="2"/><circle cx="45" cy="48" r="13" fill="#d4af37"/><circle cx="80" cy="48" r="13" fill="#8c6239"/><circle cx="115" cy="48" r="13" fill="#3d261c"/><circle cx="45" cy="78" r="12" fill="#e8c99b"/><circle cx="80" cy="78" r="12" fill="#633a2e"/><circle cx="115" cy="78" r="12" fill="#1c1917"/></svg></div><h3>Couture Eyes</h3></a>
+        </div>
+      </div>
+    </section>
+    <section class="shop" id="boutique">
+      <div class="container">
+        <div class="section-heading"><span class="section-kicker">Maison Icons</span><h2>Bestselling Formulations</h2></div>
+        <div class="filters" role="group" aria-label="Filter products">
+          <button class="filter active" data-category="All">All Creations</button><button class="filter" data-category="Lips">Lips</button><button class="filter" data-category="Face">Face</button><button class="filter" data-category="Skincare">Skincare</button><button class="filter" data-category="Eyes">Eyes</button>
+        </div>
+        <div class="products" id="products"></div>
+      </div>
+    </section>
+    <section class="story" id="maison">
+      <div class="container story-inner">
+        <div class="quote-box"><span class="section-kicker">The Philosophy</span><p>“Beauty is not a mask; it is light sculpted with gold, silk, and confidence.”</p><span>— Maison MA Atelier</span></div>
+        <div>
+          <span class="section-kicker">Heritage &amp; Purity</span>
+          <h2>Crafted Without Compromise</h2>
+          <p class="story-copy">Every MA Cosmetics creation is born from an obsession with skin-loving luxury. We marry rare botanical extracts, hyaluronic spheres, and ultra-milled mineral pigments so every sweep nourishes your skin while delivering couture runway payoff.</p>
+          <div class="values">
+            <div class="value"><h3>24K Bio-Gold</h3><p>Promotes collagen radiance and luminous light reflection.</p></div>
+            <div class="value"><h3>Clean Luxury</h3><p>Paraben-free, vegan-friendly and cruelty-free formulas.</p></div>
+            <div class="value"><h3>Weightless Wear</h3><p>Breathable silk emulsions made for every climate.</p></div>
+            <div class="value"><h3>Artisanal Cases</h3><p>Gold-finished packaging designed to be treasured.</p></div>
+          </div>
+          <a class="button" href="#boutique">Discover The Icons</a>
+        </div>
+      </div>
+    </section>
+    <section id="press">
+      <div class="container">
+        <div class="section-heading"><span class="section-kicker">Acclaimed Worldwide</span><h2>Voices of Elegance</h2></div>
+        <div class="reviews">
+          <article class="review"><div class="stars" aria-label="5 out of 5 stars">★ ★ ★ ★ ★</div><blockquote>“The Imperial Velvet Lipstick glides like liquid cashmere and stays flawless through an entire gala evening.”</blockquote><cite>Vogue Arabia — Beauty Edit</cite></article>
+          <article class="review"><div class="stars" aria-label="5 out of 5 stars">★ ★ ★ ★ ★</div><blockquote>“MA’s 24K Aurum Elixir completely transformed my bridal prep routine. Instant glass-skin radiance.”</blockquote><cite>Zara K. — Celebrity MUA</cite></article>
+          <article class="review"><div class="stars" aria-label="5 out of 5 stars">★ ★ ★ ★ ★</div><blockquote>“From the weighted gold compact to the airbrushed finish, MA rivals heritage Parisian houses.”</blockquote><cite>Harper's Bazaar — Luxe Pick</cite></article>
+        </div>
+      </div>
+    </section>
+    <section>
+      <div class="container"><div class="newsletter">
+        <span class="section-kicker">Maison MA Privé</span><h2>Join The Inner Circle</h2>
+        <p>Receive early access to limited-edition gold capsules, bespoke shade launches, and private invitations.</p>
+        <form id="newsletter"><input type="email" placeholder="Enter your email address" aria-label="Email address" required><button class="button" type="submit">Join Privé</button></form>
+      </div></div>
+    </section>
+  </main>
+  <footer><div class="footer-inner">
+    <div><a class="brand" href="#"><strong>MA</strong><span>Cosmetics</span></a><p>Haute beauty, skin-first elixirs, and couture color artistry designed for timeless elegance.</p></div>
+    <div><span>Concierge</span><br><a href="mailto:concierge@macosmetics.com">concierge@macosmetics.com</a><br>Lahore · Dubai · Paris</div>
+    <div>© 2026 MA Cosmetics. All Rights Reserved.<br>Crafted with 24K Precision</div>
+  </div></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const products = [
+      { name: "Le Velours Matte Lipstick", category: "Lips", description: "Cashmere-matte couture pigment infused with rosehip oil.", price: 4800, color: "#9e1b32", type: "lipstick" },
+      { name: "24K Aurum Glow Elixir", category: "Skincare", description: "Pure suspended gold flakes, squalane and saffron peptide serum.", price: 8900, color: "#d4af37", type: "serum" },
+      { name: "Luminous Silk Foundation", category: "Face", description: "Buildable medium-to-full airbrush radiance with SPF 25.", price: 7500, color: "#c8956e", type: "foundation" },
+      { name: "Atelier Eye Quad Palette", category: "Eyes", description: "Molten metallic and velvet matte couture eye shades.", price: 9200, color: "#b88a58", type: "palette" },
+      { name: "Imperial Gold Compact", category: "Face", description: "Micro-fine blurring silk setting powder in a gold compact.", price: 6400, color: "#e5c7a6", type: "compact" },
+      { name: "Satin Lip Lacquer Gloss", category: "Lips", description: "Mirror-shine plumping lip oil gloss with sheer gold shimmer.", price: 4200, color: "#d68a93", type: "gloss" }
+    ];
+    let currency = "PKR";
+    let cartCount = 0;
+    let activeCategory = "All";
+    const productGrid = document.getElementById("products");
+    const svgFor = (p) => {
+      if (p.type === "compact") return `<svg viewBox="0 0 150 150" aria-hidden="true"><circle cx="75" cy="75" r="57" fill="#141210" stroke="#d4af37" stroke-width="3"/><circle cx="75" cy="75" r="43" fill="${p.color}"/><text x="75" y="81" text-anchor="middle" fill="#141210" font-family="Georgia" font-size="23">MA</text></svg>`;
+      if (p.type === "palette") return `<svg viewBox="0 0 150 150" aria-hidden="true"><rect x="12" y="31" width="126" height="88" rx="6" fill="#141210" stroke="#d4af37" stroke-width="2"/><rect x="25" y="43" width="45" height="31" fill="${p.color}"/><rect x="80" y="43" width="45" height="31" fill="#d4af37"/><rect x="25" y="82" width="45" height="25" fill="#6e473b"/><rect x="80" y="82" width="45" height="25" fill="#2a1f1d"/></svg>`;
+      const body = p.type === "lipstick" || p.type === "gloss"
+        ? `<rect x="52" y="64" width="46" height="75" rx="4" fill="${p.type === "gloss" ? p.color : "#141210"}" stroke="#d4af37"/><rect x="56" y="44" width="38" height="20" fill="#d4af37"/><path d="M59 44V24c0-12 32-16 32 0v20Z" fill="${p.color}"/>`
+        : `<rect x="40" y="48" width="70" height="91" rx="8" fill="${p.color}" stroke="#d4af37" stroke-width="2"/><rect x="55" y="20" width="40" height="28" fill="#d4af37"/>`;
+      return `<svg viewBox="0 0 150 150" aria-hidden="true">${body}<text x="75" y="112" text-anchor="middle" fill="#f0d78c" font-family="Georgia" font-size="16">MA</text></svg>`;
+    };
+    const money = (amount) => currency === "PKR" ? `Rs. ${amount.toLocaleString("en-PK")}` : `$${Math.round(amount / 278)}`;
+    function renderProducts() {
+      const visible = products.filter(p => activeCategory === "All" || p.category === activeCategory);
+      productGrid.innerHTML = visible.map(p => `<article class="product"><div class="product-art">${svgFor(p)}</div><span class="product-type">${p.category}</span><h3>${p.name}</h3><p>${p.description}</p><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add" data-name="${p.name}">Add to Bag</button></div></article>`).join("");
+    }
+    productGrid.addEventListener("click", event => {
+      const button = event.target.closest(".add");
+      if (!button) return;
+      document.getElementById("cartCount").textContent = String(++cartCount);
+      showToast(`${button.dataset.name} added to your beauty bag`);
+    });
+    document.querySelectorAll(".filter").forEach(button => button.addEventListener("click", () => {
+      document.querySelector(".filter.active")?.classList.remove("active");
+      button.classList.add("active");
+      activeCategory = button.dataset.category;
+      renderProducts();
+    }));
+    document.querySelectorAll(".collection").forEach(link => link.addEventListener("click", () => {
+      activeCategory = link.dataset.filter;
+      document.querySelectorAll(".filter").forEach(button => button.classList.toggle("active", button.dataset.category === activeCategory));
+      renderProducts();
+    }));
+    function toggleCurrency() {
+      currency = currency === "PKR" ? "USD" : "PKR";
+      document.getElementById("currency").textContent = currency;
+      renderProducts();
+    }
+    function toggleMenu() {
+      const links = document.getElementById("navLinks");
+      links.classList.toggle("open");
+      document.querySelector(".menu-button").setAttribute("aria-expanded", String(links.classList.contains("open")));
+    }
+    function closeMenu() {
+      document.getElementById("navLinks").classList.remove("open");
+      document.querySelector(".menu-button").setAttribute("aria-expanded", "false");
+    }
+    let toastTimer;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2800);
+    }
+    document.getElementById("newsletter").addEventListener("submit", event => {
+      event.preventDefault();
+      event.currentTarget.reset();
+      showToast("Welcome to Maison MA Privé.");
+    });
+    renderProducts();
+  </script>
+</body>
+</html>
